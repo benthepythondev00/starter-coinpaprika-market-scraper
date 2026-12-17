@@ -1,0 +1,26 @@
+{
+  "title": "CoinPaprika Market Scraper - Crypto Prices and Caps Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Coin filter",
+      "type": "string",
+      "description": "Optional coin name or symbol substring.",
+      "editor": "textfield",
+      "default": "bitcoin",
+      "prefill": "bitcoin"
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Maximum records saved to the default dataset.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}

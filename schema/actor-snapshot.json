@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "id": "ktTTOfmkb6Sw1bcaS",
+    "fullName": "benthepythondev/coinpaprika-market-scraper",
+    "title": "CoinPaprika Market Scraper - Crypto Prices and Caps",
+    "url": "https://apify.com/benthepythondev/coinpaprika-market-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.002,
+      "BRONZE": 0.0018,
+      "SILVER": 0.0017,
+      "GOLD": 0.0016,
+      "PLATINUM": 0.0015,
+      "DIAMOND": 0.0014
+    }
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "sampleRun": {
+    "runId": "S93KtZxGDIPmlbbdp",
+    "datasetId": "h9U8FAZpCqs6NSErN",
+    "input": {
+      "query": "bitcoin",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T00:28:36.556Z",
+    "finishedAt": "2026-12-17T00:28:40.320Z",
+    "status": "SUCCEEDED",
+    "buildId": "TveJkIKkbOLRHJUF4",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "noMatchRun": {
+    "runId": "6z7IyqbKBLb2fAg9h",
+    "datasetId": "oJhgPvuiaKzDn9Dmz",
+    "input": {
+      "query": "zzzno-such-coin-xyz",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T00:28:41.739Z",
+    "finishedAt": "2026-12-17T00:28:43.947Z",
+    "status": "SUCCEEDED",
+    "buildId": "TveJkIKkbOLRHJUF4",
+    "buildNumber": "1.0.2",
+    "rows": 1,
+    "sentinelRow": {
+      "status": "no_results",
+      "message": "The run finished and found no results for this input."
+    }
+  },
+  "verifiedAt": "2026-12-17"
+}

@@ -1,0 +1,54 @@
+# CoinPaprika Market Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the CoinPaprika Market Scraper Apify Actor. Returns cryptocurrency market rows from api.coinpaprika.com as structured JSON with coin_id, name, symbol, rank, circulating_supply, total_supply, max_supply, last_updated, price_usd, volume_24h, market_cap_usd, percent_change_24h, source, scraped_at plus derived coinpaprika_url, data_age_minutes, volume_market_cap_ratio, circulating_supply_pct and run totals. The upstream feed returned 2,000 tickers on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/coinpaprika-market-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~coinpaprika-market-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start plus $0.002 per result ($2.00 per 1,000 results); Bronze $0.0018; Silver $0.0017; Gold $0.0016 ($1.60 per 1,000 from the Store page); Platinum $0.0015; Diamond $0.0014
+- Limits: maxResults is 1 to 1000 (Actor default and prefill 3); the Actor reads one /v1/tickers response of 2,000 tickers and does not paginate
+- Query: optional case-insensitive substring filter on name, symbol or coin_id applied client-side to the fetched feed; default "bitcoin" matched 17 coins on 2026-12-17; pass --query "" for unfiltered rows
+- No match: the Actor saves one {"status":"no_results","message":"The run finished and found no results for this input."} sentinel row; the starter removes it and reports 0 coin records
+- Source: reads https://api.coinpaprika.com/v1/tickers?quotes=USD; public and keyless; no CoinPaprika account or API key
+- Output: coin_id, name, symbol, rank, circulating_supply, total_supply, max_supply, last_updated, price_usd, volume_24h, market_cap_usd, percent_change_24h, source, scraped_at
+- Derived fields: coinpaprika_url, data_age_minutes, volume_market_cap_ratio, circulating_supply_pct, records_returned, total_market_cap_usd, total_volume_24h_usd, top_rank, gainers_returned, losers_returned
+- Last verified: 2026-12-17 against live actor ktTTOfmkb6Sw1bcaS, build 1.0.2, live run S93KtZxGDIPmlbbdp and no-match run 6z7IyqbKBLb2fAg9h
+
+## Files
+
+- python/coinpaprika_market_cli.py: Python 3.9+ CLI, zero dependencies
+- node/coinpaprika_market_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run S93KtZxGDIPmlbbdp on 2026-12-17
+- skills/coinpaprika-market-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, CoinPaprika data rights and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"query":"bitcoin","maxResults":3}
+
+## Output fields
+
+coin_id, name, symbol, rank, circulating_supply, total_supply, max_supply, last_updated, price_usd, volume_24h, market_cap_usd, percent_change_24h, source, scraped_at. The starter adds coinpaprika_url, data_age_minutes, volume_market_cap_ratio, circulating_supply_pct, records_returned, total_market_cap_usd, total_volume_24h_usd, top_rank, gainers_returned and losers_returned.
+
+## Example commands
+
+python3 python/coinpaprika_market_cli.py --query bitcoin --max-results 3 --output coins.json --csv coins.csv
+node node/coinpaprika_market_cli.mjs --query "" --max-results 20 --output coins.json --csv coins.csv
+python3 python/coinpaprika_market_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.002 and requests memory=512. With the default maxResults=3 the worst-case cap is $0.00605; maxResults=20 caps at $0.04005; maxResults=1000 caps at $2.00005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+CoinPaprika API plans (https://docs.coinpaprika.com/api-plans) mark Free as personal use with 20,000 calls per month, commercial use inside a company requires a paid plan, and redistribution or sharing requires Enterprise. See https://docs.coinpaprika.com/faq and https://coinpaprika.com/terms.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/coinpaprika-market-scraper. Data source: https://api.coinpaprika.com/v1/tickers?quotes=USD. Independent MIT-licensed starter, not an official CoinPaprika or Apify product. Preserve source and scraped_at when republishing.

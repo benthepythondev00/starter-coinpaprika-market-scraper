@@ -1,0 +1,87 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "coin_id",
+          "name",
+          "symbol",
+          "rank",
+          "circulating_supply",
+          "total_supply",
+          "max_supply",
+          "last_updated",
+          "price_usd",
+          "volume_24h",
+          "market_cap_usd",
+          "percent_change_24h",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "coin_id": {
+            "label": "Coin Id",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "symbol": {
+            "label": "Symbol",
+            "format": "text"
+          },
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "circulating_supply": {
+            "label": "Circulating Supply",
+            "format": "number"
+          },
+          "total_supply": {
+            "label": "Total Supply",
+            "format": "number"
+          },
+          "max_supply": {
+            "label": "Max Supply",
+            "format": "number"
+          },
+          "last_updated": {
+            "label": "Last Updated",
+            "format": "text"
+          },
+          "price_usd": {
+            "label": "Price Usd",
+            "format": "number"
+          },
+          "volume_24h": {
+            "label": "Volume 24H",
+            "format": "number"
+          },
+          "market_cap_usd": {
+            "label": "Market Cap Usd",
+            "format": "number"
+          },
+          "percent_change_24h": {
+            "label": "Percent Change 24H",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
